@@ -867,3 +867,10 @@
   .bf26s .chip{padding:4px 7px}
   .bf26s .chip b{font-size:14px}
 }
+
+/* Top banner: matches the home page promo banner (PromoBanner.tsx): purple gradient, white Inter, phone 15px / tablet 17px / desktop 17.5px */
+.bf26s .promo{position:relative;z-index:61;display:flex;align-items:center;justify-content:center;padding:11px 16px;text-align:center;background:linear-gradient(90deg,#3a3a9e 0%,#6262e9 50%,#3a3a9e 100%)}
+.bf26s .promo p{margin:0;color:#fff;font-family:'Inter',sans-serif;font-size:15px;line-height:1.45;text-wrap:balance}
+.bf26s .promo strong{font-weight:700}
+@media (min-width:768px){.bf26s .promo{padding:13px 24px}.bf26s .promo p{font-size:17px}}
+@media (min-width:1100px){.bf26s .promo{padding:13px 32px}.bf26s .promo p{font-size:17.5px}}

@@ -9,10 +9,10 @@ import { useReducedMotion } from './shared';
 import './bf26-sales.css';
 
 // ── Edit these ───────────────────────────────────────────────────────────────
-/** Wed Dec 2 2026, midnight ET (= Dec 3 00:00 EST). */
-const DEADLINE = Date.UTC(2026, 11, 3, 5, 0, 0);
+/** Sun Dec 6 2026, midnight ET (= Dec 7 00:00 EST). Extended from Wed Dec 2. */
+const DEADLINE = Date.UTC(2026, 11, 7, 5, 0, 0);
 /** The 50-seat cap the waitlist promised. false hides every seat line. */
-const SHOW_SEATS = true;
+const SHOW_SEATS = false; // off since the Dec 6 extension: "we opened more seats"
 const SEATS = 50;
 /** true if checkout accepts ?prefilled_promo_code= */
 const PREFILL_CODE = false;
@@ -181,8 +181,8 @@ const BlackFridaySales = () => {
     { q: 'What happens after the first year?', a: `Your plan renews at the regular annual price: ${money(ELITE.regular)} for Elite, ${money(PREMIUM.regular)} for Premium.` },
     ...(FAQ_MONTHLY_SWITCH ? [{ q: "I'm on a monthly plan. Can I switch?", a: FAQ_MONTHLY_SWITCH }] : []),
     ...(FAQ_UPGRADE_LATER ? [{ q: 'Can I start on Premium and upgrade later?', a: FAQ_UPGRADE_LATER }] : []),
-    ...(SHOW_SEATS ? [{ q: `What happens when the ${SEATS} seats are gone?`, a: 'The code stops working and the promo price is gone, even before Dec 2.' }] : []),
-    { q: 'When does the offer end?', a: <>Wed Dec 2, midnight ET{SHOW_SEATS && ', or earlier if the 50 seats go'}. No extensions.</> },
+    ...(SHOW_SEATS ? [{ q: `What happens when the ${SEATS} seats are gone?`, a: 'The code stops working and the promo price is gone, even before Dec 6.' }] : []),
+    { q: 'When does the offer end?', a: <>Sun Dec 6, midnight ET{SHOW_SEATS && ', or earlier if the 50 seats go'}.</> },
   ];
 
   const stat = (k: 'd' | 'h' | 'm' | 's') => cd[k];
@@ -191,7 +191,7 @@ const BlackFridaySales = () => {
     <div className="bf26s">
       <Head>
         <title>Whyzer Black Friday: Elite 40% off, Premium 20% off</title>
-        <meta name="description" content="Private Black Friday offer: Whyzer Elite at 40% off and Premium at 20% off the first year. Ends Wed Dec 2, midnight ET." />
+        <meta name="description" content="Private Black Friday offer: Whyzer Elite at 40% off and Premium at 20% off the first year. Ends Sun Dec 6, midnight ET." />
         <meta name="robots" content="noindex, nofollow" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
@@ -207,11 +207,16 @@ const BlackFridaySales = () => {
       <div className={closed ? 'is-closed' : undefined}>
         <div className="open-only">
 
+          {/* Same look as the home page promo banner (components/home/PromoBanner.tsx). Scrolls away; the nav below stays pinned. */}
+          <div className="promo" role="region" aria-label="Offer extended">
+            <p><strong>You asked, so we opened more seats.</strong> For a limited time, claim your exclusive offer for Whyzer Premium &amp; Whyzer Elite annual. Closes Sunday, Dec 6 at midnight ET.</p>
+          </div>
+
           <nav className="nav" aria-label="Offer">
             <div className="wrap">
               <a className="logo-link" href="#top" aria-label="Whyzer"><img className="logo" src="/bf26/logo-white.png" alt="Whyzer" width="96" height="24" /></a>
-              <div className="nav-count" title="Ends Wed Dec 2, midnight ET">
-                <span className="note">Private Black Friday offer · Ends Wed Dec 2, midnight ET</span>
+              <div className="nav-count" title="Ends Sun Dec 6, midnight ET">
+                <span className="note">Private Black Friday offer · Ends Sun Dec 6, midnight ET</span>
                 <div className="chips" aria-label="Time left on the offer">
                   <span className="chip"><b>{stat('d')}</b><i>d</i></span>
                   <span className="chip"><b>{stat('h')}</b><i>h</i></span>
@@ -228,7 +233,7 @@ const BlackFridaySales = () => {
             <div className="wrap hero-grid">
               <div className="hero-copy">
                 <h1 className="rise d2">Stop researching deals. <span>Start closing them.</span></h1>
-                <p className="sub rise d3">A full year of Whyzer Elite at <strong>40% off</strong>: the intelligence, plus everything it takes to close. Or Premium at 20% off. First-year pricing, for this list only, until Dec 2.</p>
+                <p className="sub rise d3">A full year of Whyzer Elite at <strong>40% off</strong>: the intelligence, plus everything it takes to close. Or Premium at 20% off. First-year pricing, for this list only, until Dec 6.</p>
                 <div className="cta-row rise d4">
                   <a className="btn" href="#pricing" onClick={scrollToPricing}>See the offer <span className="arr">→</span></a>
                   <small>Codes are entered at checkout.</small>
@@ -236,7 +241,7 @@ const BlackFridaySales = () => {
               </div>
 
               <aside className="ticket rise d3" aria-label="The offer">
-                <div className="ticket-head"><b>The offer</b><span>ends Dec 2 · 00:00 ET</span></div>
+                <div className="ticket-head"><b>The offer</b><span>ends Dec 6 · 00:00 ET</span></div>
                 <div className="plan-row top">
                   <span className="nm">Whyzer Elite</span><span className="off">−{ELITE.off}%</span>
                   <div className="px"><b>{money(eliteFirst)}</b><s>{money(ELITE.regular)}</s><span>first year</span></div>
@@ -351,7 +356,7 @@ const BlackFridaySales = () => {
                     <li className="s" style={{ '--k': 1 } as CSSProperties}><span className="n">2</span><b>Click through to checkout.</b><small>It opens in a new tab.</small></li>
                     <li className="s" style={{ '--k': 2 } as CSSProperties}><span className="n">3</span><b>Paste it before you pay.</b><small>Promo code field. The discount shows before you're charged.</small></li>
                   </ol>
-                  <small>Annual plans are billed in full at signup. Discount applies to the first year only. Offer ends Wed Dec 2, midnight ET.</small>
+                  <small>Annual plans are billed in full at signup. Discount applies to the first year only. Offer ends Sun Dec 6, midnight ET.</small>
                 </div>
               </div>
             </section>
@@ -416,23 +421,23 @@ const BlackFridaySales = () => {
             <section className="final" aria-labelledby="final-h">
               <div className="wrap">
                 <div className="final-card">
-                  <span className="pill"><span className="dot" aria-hidden="true"></span>Ends Wed Dec 2 · midnight ET</span>
+                  <span className="pill"><span className="dot" aria-hidden="true"></span>Ends Sun Dec 6 · midnight ET</span>
                   <h2 id="final-h">The signal is public. <span>The argument still isn't.</span></h2>
                   <button
                     className="tiles"
                     type="button"
                     onClick={() => setShowLocal((v) => !v)}
-                    title={`Ends Wed Dec 2, midnight ET${localTime ? ` (your time: ${localTime})` : ''}`}
+                    title={`Ends Sun Dec 6, midnight ET${localTime ? ` (your time: ${localTime})` : ''}`}
                     aria-label="Show the closing time in your time zone"
                   >
                     <span className="tile"><b>{stat('d')}</b><i>Days</i></span>
                     <span className="tile"><b>{stat('h')}</b><i>Hours</i></span>
                     <span className="tile"><b>{stat('m')}</b><i>Minutes</i></span>
                   </button>
-                  <span className="local">{showLocal && localTime ? `Your time: ${localTime}` : 'Wed Dec 2, midnight ET. Tap for your time.'}</span>
+                  <span className="local">{showLocal && localTime ? `Your time: ${localTime}` : 'Sun Dec 6, midnight ET. Tap for your time.'}</span>
                   <a className="btn" href={eliteHref} target="_blank" rel="noopener">Get Elite with {CODES.elite} <span className="arr">→</span></a>
                   <a className="alt" href={premiumHref} target="_blank" rel="noopener">or Premium with {CODES.premium}</a>
-                  <small>Codes entered at checkout. Ends Wed Dec 2, midnight ET.</small>
+                  <small>Codes entered at checkout. Ends Sun Dec 6, midnight ET.</small>
                 </div>
               </div>
             </section>
@@ -445,7 +450,7 @@ const BlackFridaySales = () => {
             <img className="logo" src="/bf26/logo-white.png" alt="Whyzer" width="104" height="26" />
             <span className="pill">Offer closed</span>
             <h1 id="closed-h">This offer has closed.</h1>
-            <p>The Black Friday codes stopped working Wed Dec 2 at midnight ET.</p>
+            <p>The Black Friday codes stopped working Sun Dec 6 at midnight ET.</p>
             <a className="btn" href="https://whyzer.ai/#pricing" target="_blank" rel="noopener">See regular pricing <span className="arr">→</span></a>
           </div>
         </section>
@@ -453,7 +458,7 @@ const BlackFridaySales = () => {
         <footer>
           <div className="wrap">
             <img src="/bf26/logo-dark.png" alt="Whyzer" width="80" height="20" />
-            <span>Annual plans only. Offer closes Wed Dec 2, midnight ET.</span>
+            <span>Annual plans only. Offer closes Sun Dec 6, midnight ET.</span>
           </div>
         </footer>
       </div>
