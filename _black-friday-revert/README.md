@@ -45,3 +45,6 @@ Files: src/components/home/PromoBanner.tsx (new; also exports the Elite-card `Pr
 the import, `<PromoBanner />` and `{!d.annual && <PromoChip />}` lines in HomeV8View.tsx,
 and the `annual: s.annual` line in HomeV8.tsx. It hides itself after the deadline, but remove
 it after Dec 2 along with the trial revert: delete PromoBanner.tsx and those lines.
+
+Update 2026-12-03: the WHYZER10 offer was extended to Sunday Dec 6, midnight ET. The banner and
+Elite chip now hide themselves after that (ENDS_AT in PromoBanner.tsx).

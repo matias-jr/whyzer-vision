@@ -3,8 +3,9 @@ import { useEffect, useState } from 'react';
 // Thanksgiving / Black Friday 2026 promo: the top banner and the Elite pricing-card chip.
 // TEMPORARY: remove this file and its usages in HomeV8View.tsx (<PromoBanner />, <PromoChip />)
 // after the offer ends (see _black-friday-revert/README.md).
-// Ends Dec 2 2026, 11:59pm ET (= Dec 3 04:59 UTC, EST is UTC-5); both hide themselves after that.
-const ENDS_AT = Date.UTC(2026, 11, 3, 5, 0, 0);
+// Extended: ends Sunday Dec 6 2026 at midnight ET (= Dec 7 05:00 UTC, EST is UTC-5); both hide
+// themselves after that. (Originally Dec 2, 11:59pm ET.)
+const ENDS_AT = Date.UTC(2026, 11, 7, 5, 0, 0);
 const CODE = 'WHYZER10';
 
 /** True until the deadline. Rendered on the server and first paint, then re-checked client-side. */
@@ -64,7 +65,7 @@ export default function PromoBanner() {
         >
           {CODE}
         </span>{' '}
-        at checkout. Ends Dec 2, 11:59pm ET.
+        at checkout. Extended: ends Sunday, Dec 6, midnight ET.
       </p>
     </div>
   );
